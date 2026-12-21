@@ -1,0 +1,26 @@
+{
+  "name": "omp-live-text",
+  "version": "0.1.0",
+  "description": "An independent text overlay for steering the coding agent during live calls.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.ts",
+  "omp": {"extensions": ["./index.ts"]},
+  "files": ["index.ts", "src", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "bun test test/",
+    "check": "tsc --noEmit",
+    "test:coverage": "bun test --coverage test/"
+  },
+  "peerDependencies": {
+    "@oh-my-pi/pi-coding-agent": "19.8.6",
+    "@oh-my-pi/pi-tui": "19.8.6"
+  },
+  "devDependencies": {
+    "@oh-my-pi/pi-coding-agent": "19.8.6",
+    "@oh-my-pi/pi-tui": "19.8.6",
+    "@types/bun": "1.5.0",
+    "typescript": "7.1.2"
+  },
+  "engines": {"bun": ">=1.4.4"}
+}
