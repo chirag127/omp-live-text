@@ -1,4 +1,6 @@
-# omp-live-text
+# OMP Live Text
+
+Package: `omp-live-text`. Directory: `extensions/live-text`. These identifiers are unchanged.
 
 Write to the coding agent while a live call stays open. The extension opens an independent text overlay through the public Oh My Pi extension API. It does not replace the live panel or control the call.
 
@@ -12,13 +14,15 @@ From this directory, install the pinned development dependencies:
 bun install --frozen-lockfile --ignore-scripts
 ```
 
-Load the extension in a new Oh My Pi session:
+From this extension directory, load it in a new Oh My Pi session:
 
 ```sh
 omp --extension ./index.ts
 ```
 
-The runtime entry is `index.ts`. The package also declares it in `omp.extensions` for package discovery. Loading this package does not build, replace, or restart Oh My Pi.
+To work in another project, launch OMP from that project's directory and pass the absolute path to this clone's `index.ts`.
+
+The runtime entry is `index.ts`. The package also declares it in `omp.extensions` for package discovery. Load it only once per session. No npm publication is assumed. Loading this package does not build, replace, or restart Oh My Pi.
 
 ## Use
 
@@ -27,6 +31,10 @@ Run `/live-text`, or press **Ctrl+Alt+T** while the live panel has focus. The te
 Type your message and press Enter to submit it with `pi.sendUserMessage(text, { deliverAs: "steer" })`. Shift+Enter adds a line. Escape closes only the text overlay and keeps its draft. Blank messages stay open. The editor uses the published `pi-tui` editor for cursor movement, selection, deletion, multiline paste, and undo.
 
 Pasted text is content, not commands. Enter arriving with a bracketed paste, held key repeats, and key releases cannot submit or cancel the overlay. A separate Enter press submits the draft.
+
+## Configuration
+
+No separate provider credentials are required: submitted text uses OMP's configured coding-agent route. Use `/live-text` if Ctrl+Alt+T is unavailable or conflicts with another shortcut. The overlay's draft is session memory, not a saved configuration file; the lifecycle rules below govern when it is retained or cleared.
 
 ## Drafts and lifecycle
 
